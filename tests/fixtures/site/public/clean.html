@@ -20,6 +20,9 @@
   .faq button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px; padding: 16px; text-align: left; border: 1px solid #D1D5DB; border-radius: 8px; background: #FFFFFF; color: #111827; font: inherit; cursor: pointer; }
   /* Reduced motion done the common way: every element gets a 1ms transition. Rendered colours must still read true. */
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; } }
+  /* A carousel row: eight cards in one scrolling line, most of them off to the side until scrolled. */
+  .rail { display: flex; gap: 16px; overflow-x: auto; margin-bottom: 32px; }
+  .rail .card { flex: 0 0 280px; }
   footer { border-top: 1px solid #D1D5DB; padding: 24px 16px; max-width: 960px; margin: 0 auto; }
 </style></head>
 <body><main>
@@ -41,6 +44,7 @@
   <div class="faq">
     <button type="button" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); document.getElementById('out').textContent = 'Answer shown'">Can I import my data from another help desk, and how long does it take?</button>
   </div>
+  <section><div class="rail"><div class="card"><h2>Item 1</h2><p>One line of copy for a card in the row.</p></div><div class="card"><h2>Item 2</h2><p>One line of copy for a card in the row.</p></div><div class="card"><h2>Item 3</h2><p>One line of copy for a card in the row.</p></div><div class="card"><h2>Item 4</h2><p>One line of copy for a card in the row.</p></div><div class="card"><h2>Item 5</h2><p>One line of copy for a card in the row.</p></div><div class="card"><h2>Item 6</h2><p>One line of copy for a card in the row.</p></div><div class="card"><h2>Item 7</h2><p>One line of copy for a card in the row.</p></div><div class="card"><h2>Item 8</h2><p>One line of copy for a card in the row.</p></div></div></section>
   <p>More copy under the cards, so the page fills a desktop screen without leaving a void above the footer. It runs long enough to span the column at every width the gate checks.</p>
   <p>A second paragraph keeps the rhythm going: content, not padding, is what fills the space here. Real pages do the same with related products, proof and a clear next step.</p>
 </main>

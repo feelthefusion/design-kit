@@ -598,11 +598,33 @@ export function inpageChecks(opts) {
     };
     const laid = (el) => { const s = cs(el); return s.display !== "none" && s.visibility !== "hidden"; };
     const ink = [], blockInk = [];   // blockInk: the LAYOUT footprint (a paragraph's box, not its ragged lines)
+    // Content inside a scroller (a carousel row) or any clipping box is only ink where the box
+    // shows it: cards waiting off to the side of an overflow-x row are not part of the page's
+    // column, and counting them widened the column so everything else read as "hugging the left".
+    const clipCache = new Map();
+    const clipOf = (el) => {
+      if (clipCache.has(el)) return clipCache.get(el);
+      let box = null;
+      for (let p = el.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) {
+        const ox = cs(p).overflowX;
+        if (ox === "auto" || ox === "scroll" || ox === "hidden" || ox === "clip") {
+          const c = p.getBoundingClientRect();
+          box = box ? { left: Math.max(box.left, c.left), right: Math.min(box.right, c.right) } : { left: c.left, right: c.right };
+        }
+      }
+      clipCache.set(el, box); return box;
+    };
+    const clipped = (r, el) => {
+      const c = clipOf(el);
+      if (!c) return r;
+      const left = Math.max(r.left, c.left), right = Math.min(r.right, c.right);
+      return { left, right, top: r.top, bottom: r.bottom, width: Math.max(0, right - left), height: r.height };
+    };
     const toDoc = (r, el) => ({ l: r.left + sx, r: r.right + sx, t: r.top + sy, b: r.bottom + sy, el });
-    const pushR = (r, el) => { if (r.width >= 2 && r.height >= 2) ink.push(toDoc(r, el)); };
+    const pushR = (r0, el) => { const r = clipped(r0, el); if (r.width >= 2 && r.height >= 2) ink.push(toDoc(r, el)); };
     const blockSeen = new Set();
     const blockOf = (el) => { for (let p = el; p && p !== document.body; p = p.parentElement) if (!cs(p).display.startsWith("inline") && cs(p).display !== "contents") return p; return document.body; };
-    const pushBlock = (el) => { if (blockSeen.has(el)) return; blockSeen.add(el); const r = el.getBoundingClientRect(); if (r.width >= 2 && r.height >= 2) blockInk.push(toDoc(r, el)); };
+    const pushBlock = (el) => { if (blockSeen.has(el)) return; blockSeen.add(el); const r = clipped(el.getBoundingClientRect(), el); if (r.width >= 2 && r.height >= 2) blockInk.push(toDoc(r, el)); };
     const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     let tn = 0;
     for (let n = tw.nextNode(); n && tn < 6000; n = tw.nextNode()) {
