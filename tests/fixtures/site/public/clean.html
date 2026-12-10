@@ -16,6 +16,10 @@
   .card { padding: 16px; background: #F3F4F6; border-radius: 8px; }
   .card h2 { font-size: 18px; margin: 0 0 8px; }
   .pill { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 9999px; background: #FFFFFF; font-size: 13px; }
+  .faq { margin-bottom: 32px; max-width: 320px; }
+  .faq button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px; padding: 16px; text-align: left; border: 1px solid #D1D5DB; border-radius: 8px; background: #FFFFFF; color: #111827; font: inherit; cursor: pointer; }
+  /* Reduced motion done the common way: every element gets a 1ms transition. Rendered colours must still read true. */
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; } }
   footer { border-top: 1px solid #D1D5DB; padding: 24px 16px; max-width: 960px; margin: 0 auto; }
 </style></head>
 <body><main>
@@ -33,6 +37,9 @@
     <div class="card"><h2>Section 4</h2><p>Short copy that fills the card evenly, the same length in every card so heights match.</p><span class="pill">Tag 4</span></div>
     <div class="card"><h2>Section 5</h2><p>Short copy that fills the card evenly, the same length in every card so heights match.</p><span class="pill">Tag 5</span></div>
     <div class="card"><h2>Section 6</h2><p>Short copy that fills the card evenly, the same length in every card so heights match.</p><span class="pill">Tag 6</span></div>
+  </div>
+  <div class="faq">
+    <button type="button" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); document.getElementById('out').textContent = 'Answer shown'">Can I import my data from another help desk, and how long does it take?</button>
   </div>
   <p>More copy under the cards, so the page fills a desktop screen without leaving a void above the footer. It runs long enough to span the column at every width the gate checks.</p>
   <p>A second paragraph keeps the rhythm going: content, not padding, is what fills the space here. Real pages do the same with related products, proof and a clear next step.</p>
