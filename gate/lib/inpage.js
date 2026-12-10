@@ -417,6 +417,9 @@ export function inpageChecks(opts) {
 
   // 8. brand: rendered colours + fonts, banned values ------------------------------------------
   const probe = document.createElement("span");
+  // No transition on the probe: a common reduced-motion rule gives every element a 1ms transition (the
+  // gate runs with reduced motion), and then getComputedStyle reports the colour it is leaving, not the one set.
+  probe.style.transition = "none";
   document.body.appendChild(probe);
   const toRgb = (c) => { probe.style.color = ""; probe.style.color = c; const v = cs(probe).color; return v; };
   const parse = (v) => { const m = v.match(/rgba?\(([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)(?:[ ,/]+([\d.]+%?))?/); if (!m) return null; let a = m[4] == null ? 1 : m[4].endsWith("%") ? parseFloat(m[4]) / 100 : parseFloat(m[4]); return [ +m[1], +m[2], +m[3], a ]; };

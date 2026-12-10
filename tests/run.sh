@@ -54,6 +54,8 @@ t "stretched card with a big empty inside"             's "\[space.card\]"'
 cp -R "$TMP/site" "$TMP/clean"; rm -rf "$TMP/clean/public/defects.html" "$TMP/clean/public/space.html" "$TMP/clean/.design-kit"   # a repo whose code is clean too
 rc=0; node "$KIT/gate/design-gate.mjs" --repo "$TMP/clean" --force --routes /clean.html > "$TMP/clean.txt" 2>&1 || rc=$?
 t "clean page passes (exit 0)" '[ "$rc" = 0 ] || { sed -n "1,40p" "$TMP/clean.txt"; false; }'
+t "clean page: palette colours read true under a 1ms reduced-motion transition" '! grep -E "brand.colour|brand.banned" "$TMP/clean.txt"'
+t "clean page: a wrapped FAQ question is not a wrapped label" '! grep -q "wrapped-control" "$TMP/clean.txt"'
 t "clean page: no centring / whitespace findings" '[ -s "$TMP/clean.txt" ] && ! grep -E "align.centre|space\." "$TMP/clean.txt"'
 rc=0; node "$KIT/gate/design-gate.mjs" --repo "$TMP/clean" --routes /clean.html > "$TMP/stamp.txt" 2>&1 || rc=$?
 t "unchanged repo re-uses the pass stamp" '[ "$rc" = 0 ] && grep -q "unchanged since the last clean run" "$TMP/stamp.txt"'

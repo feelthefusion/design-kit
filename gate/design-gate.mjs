@@ -242,6 +242,9 @@ function layoutSweep(url, route, emit = push) {
       const rep = JSON.parse(fs.readFileSync(rp, "utf8"));
       for (const i of rep.issues || []) {
         if (/sr-only|visually-hidden|screen-reader/.test(i.selector || "")) continue;   // skip links are hidden until focused by design
+        // A control holding a sentence (an FAQ question, a list row) wraps like the text it is; the rule is for labels.
+        // The sweep reports text as { sha256, length } (textEvidence), so the length is all there is to go on.
+        if (i.type === "wrapped-control" && (i.textEvidence?.length ?? String(i.text || "").trim().length) > 40) continue;
         const name = String(i.viewport || "");
         const vw = +(name.match(/(\d{3,4})x\d+/)?.[1] || cfg.viewports[+(name.match(/(\d+)$/)?.[1] || 0) - 1] || 0) || null;
         emit({ check: `layout.${i.type}`, selector: i.selector || "(page)", px: null, msg: [i.detail, i.textEvidence?.text ? `"${String(i.textEvidence.text).slice(0, 40)}"` : ""].filter(Boolean).join(" ").slice(0, 220) || i.type }, route, vw);
